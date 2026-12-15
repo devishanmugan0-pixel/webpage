@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(-45deg,
+        #090979, #190061, #240046, #3c096c);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00f5ff;
+    animation: slide 1s ease;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00f5ff;
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    animation: fade 2s ease;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #00f5ff;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+#typing {
+    color: #00f5ff;
+    font-weight: bold;
+}
+
+button {
+    padding: 14px 35px;
+    border: none;
+    border-radius: 30px;
+    background: #00f5ff;
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #00f5ff;
+}
+
+.card {
+    margin-top: 50px;
+    padding: 30px;
+    width: min(90%, 350px);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 30px #00f5ff55;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #ccc;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slide {
+    from {transform: translateX(-50px); opacity: 0;}
+    to {transform: translateX(0); opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MY WEBSITE</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome To <span>My World</span></h1>
+
+    <p>I am a <span id="typing"></span></p>
+
+    <button onclick="showMessage()">
+        Explore Now
+    </button>
+
+    <div class="card" id="about">
+        <h2>✨ Creative Design</h2>
+        <br>
+        <p>
+            HTML, CSS and JavaScript combined
+            into one amazing animated website!
+        </p>
+    </div>
+</section>
+
+<footer id="contact">
+    © 2026 My Website | Designed With ❤️
+</footer>
+
+<script>
+const words = [
+    "Web Developer",
+    "Creative Designer",
+    "Programmer"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typingEffect() {
+    let current = words[wordIndex];
+
+    document.getElementById("typing").textContent =
+        current.substring(0, charIndex);
+
+    if (!deleting && charIndex < current.length) {
+        charIndex++;
+    }
+    else if (deleting && charIndex > 0) {
+        charIndex--;
+    }
+    else {
+        deleting = !deleting;
+
+        if (!deleting) {
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typingEffect, deleting ? 70 : 130);
+}
+
+typingEffect();
+
+function showMessage() {
+    alert("Welcome! Thanks for visiting my website 🚀");
+}
+</script>
+
+</body>
+</html>
